@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Treino em Casa – 30 Dias</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+        body { font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .progress-ring { transition: stroke-dashoffset 0.3s linear; transform: rotate(-90deg); transform-origin: 50% 50%; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .day-card.completed { background-color: #22c55e; color: white; border-color: #16a34a; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 pb-24">
+
+    <header class="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-8 rounded-b-[40px] shadow-xl mb-6">
+        <div class="flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-extrabold">Treino em Casa</h1>
+                <p id="quote" class="text-orange-100 text-sm italic opacity-90">"Sua jornada começa hoje."</p>
+            </div>
+            <div class="bg-white/20 p-3 rounded-2xl">
+                <i data-lucide="dumbbell" class="w-8 h-8"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="px-5">
+        
+        <section id="home" class="tab-content active space-y-6">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex justify-between">
+                <div>
+                    <p class="text-slate-400 text-xs font-bold uppercase">Concluídos</p>
+                    <p class="text-3xl font-black text-orange-500" id="stat-total">0</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-slate-400 text-xs font-bold uppercase">Dia Atual</p>
+                    <p class="text-3xl font-black text-blue-500" id="stat-current-day">1/30</p>
+                </div>
+            </div>
+
+            <button onclick="startWorkout()" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-10 rounded-[32px] shadow-lg shadow-orange-200 flex flex-col items-center transition-transform active:scale-95">
+                <i data-lucide="play" class="w-12 h-12 mb-3 fill-current"></i>
+                <span class="text-xl font-black tracking-wider">COMEÇAR TREINO</span>
+            </button>
+
+            <h3 class="text-lg font-bold text-slate-700">Desafio 30 Dias</h3>
+            <div class="grid grid-cols-5 gap-3" id="calendar-grid">
+                </div>
+        </section>
+
+        <section id="workout" class="tab-content">
+            <div class="bg-white p-8 rounded-[40px] shadow-2xl text-center border border-slate-50 relative overflow-hidden">
+                <div id="finish-overlay" class="hidden absolute inset-0 bg-green-500 z-50 flex flex-col items-center justify-center text-white p-6 text-center">
+                    <i data-lucide="check-circle" class="w-20 h-20 mb-4"></i>
+                    <h2 class="text-3xl font-bold mb-2">Treino concluído! 💪</h2>
+                    <p class="mb-6">Você está mais perto do seu objetivo.</p>
+                    <button onclick="closeWorkout()" class="bg-white text-green-600 px-8 py-3 rounded-full font-bold">VOLTAR AO INÍCIO</button>
+                </div>
+
+                <span class="text-orange-500 font-bold text-sm tracking-widest uppercase" id="ex-count">EXERCÍCIO 1/4</span>
+                <h2 class="text-3xl font-black my-4 text-slate-800" id="ex-name">Agachamento</h2>
+                
+                <div class="relative flex justify-center items-center my-10">
+                    <svg width="200" height="200">
+                        <circle class="text-slate-100" stroke-width="12" stroke="currentColor" fill="transparent" r="85" cx="100" cy="100"/>
+                        <circle id="timer-progress" class="text-orange-500 progress-ring" stroke-width="12" stroke-dasharray="534" stroke-dashoffset="0" stroke-linecap="round" stroke="currentColor" fill="transparent" r="85" cx="100" cy="100"/>
+                    </svg>
+                    <div class="absolute text-6xl font-black text-slate-800" id="timer-seconds">30</div>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="skipExercise()" class="flex-1 bg-slate-100 text-slate-500 py-4 rounded-2xl font-bold">PULAR</button>
+                    <button onclick="nextExercise()" class="flex-[2] bg-green-500 text-white py-4 rounded-2xl font-bold shadow-lg shadow-green-100">PRÓXIMO</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="diet" class="tab-content space-y-5">
+            <h2 class="text-xl font-bold">Dicas de Alimentação</h2>
+            <div class="space-y-3">
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center gap-4">
+                    <div class="bg-orange-100 p-3 rounded-2xl text-orange-600"><i data-lucide="coffee"></i></div>
+                    <div><p class="font-bold">Café da Manhã</p><p class="text-sm text-slate-500">Ovos mexidos + 1 fruta</p></div>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center gap-4">
+                    <div class="bg-blue-100 p-3 rounded-2xl text-blue-600"><i data-lucide="utensils"></i></div>
+                    <div><p class="font-bold">Almoço</p><p class="text-sm text-slate-500">Frango grelhado, arroz e salada</p></div>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-100 flex items-center gap-4">
+                    <div class="bg-purple-100 p-3 rounded-2xl text-purple-600"><i data-lucide="moon"></i></div>
+                    <div><p class="font-bold">Jantar</p><p class="text-sm text-slate-500">Omelete com legumes</p></div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 text-white p-6 rounded-[32px] shadow-xl">
+                <h3 class="font-bold mb-4 flex items-center gap-2"><i data-lucide="scale" class="w-5 h-5"></i> Registrar Peso</h3>
+                <div class="flex gap-2">
+                    <input type="number" id="weight-input" placeholder="00.0" class="flex-1 bg-white/10 border border-white/20 p-4 rounded-2xl text-white outline-none focus:border-orange-500">
+                    <button onclick="saveWeight()" class="bg-orange-500 px-6 rounded-2xl font-bold">SALVAR</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="progress" class="tab-content space-y-4">
+            <h2 class="text-xl font-bold">Histórico de Peso</h2>
+            <div id="weight-list" class="space-y-2">
+                </div>
+        </section>
+
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-lg border-t border-slate-100 flex justify-around p-4 pb-8 z-40">
+        <button onclick="switchTab('home')" class="nav-btn text-orange-500 flex flex-col items-center" id="btn-home">
+            <i data-lucide="home"></i>
+            <span class="text-[10px] font-bold mt-1 uppercase">Início</span>
+        </button>
+        <button onclick="switchTab('diet')" class="nav-btn text-slate-300 flex flex-col items-center" id="btn-diet">
+            <i data-lucide="apple"></i>
+            <span class="text-[10px] font-bold mt-1 uppercase">Dieta</span>
+        </button>
+        <button onclick="switchTab('progress')" class="nav-btn text-slate-300 flex flex-col items-center" id="btn-progress">
+            <i data-lucide="bar-chart-2"></i>
+            <span class="text-[10px] font-bold mt-1 uppercase">Evolução</span>
+        </button>
+    </nav>
+
+    <script>
+        // CONFIGURAÇÕES E DADOS
+        const exercises = [
+            { name: "Flexão", time: 30 },
+            { name: "Abdominal", time: 30 },
+            { name: "Agachamento", time: 40 },
+            { name: "Prancha", time: 30 }
+        ];
+
+        let state = JSON.parse(localStorage.getItem('app_state')) || {
+            completedDays: [],
+            totalWorkouts: 0,
+            weightHistory: []
+        };
+
+        let currentEx = 0;
+        let timerInterval;
+        let timeLeft;
+
+        // INICIALIZAÇÃO
+        function init() {
+            lucide.createIcons();
+            renderCalendar();
+            updateStats();
+        }
+
+        // NAVEGAÇÃO
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.replace('text-orange-500', 'text-slate-300'));
+            document.getElementById('btn-' + tabId).classList.replace('text-slate-300', 'text-orange-500');
+            
+            if(tabId === 'progress') renderWeight();
+        }
+
+        // LÓGICA DE TREINO
+        function startWorkout() {
+            currentEx = 0;
+            document.getElementById('finish-overlay').classList.add('hidden');
+            switchTab('workout');
+            loadExercise();
+        }
+
+        function loadExercise() {
+            const ex = exercises[currentEx];
+            document.getElementById('ex-name').innerText = ex.name;
+            document.getElementById('ex-count').innerText = `EXERCÍCIO ${currentEx + 1}/${exercises.length}`;
+            timeLeft = ex.time;
+            runTimer();
+        }
+
+        function runTimer() {
+            clearInterval(timerInterval);
+            const circle = document.getElementById('timer-progress');
+            const total = exercises[currentEx].time;
+            
+            updateTimerUI(total, total);
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI(timeLeft, total);
+
+                if(timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    nextExercise();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI(current, total) {
+            document.getElementById('timer-seconds').innerText = current;
+            const offset = 534 - (current / total) * 534;
+            document.getElementById('timer-progress').style.strokeDashoffset = offset;
+        }
+
+        function nextExercise() {
+            currentEx++;
+            if(currentEx < exercises.length) {
+                loadExercise();
+            } else {
+                completeDay();
+            }
+        }
+
+        function skipExercise() {
+            clearInterval(timerInterval);
+            nextExercise();
+        }
+
+        function completeDay() {
+            const today = new Date().toDateString();
+            if(!state.completedDays.includes(today)) {
+                state.completedDays.push(today);
+            }
+            state.totalWorkouts++;
+            save();
+            document.getElementById('finish-overlay').classList.remove('hidden');
+            updateStats();
+            renderCalendar();
+        }
+
+        function closeWorkout() {
+            switchTab('home');
+        }
+
+        // PROGRESSO E CALENDÁRIO
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+            for(let i = 1; i <= 30; i++) {
+                const isDone = i <= state.completedDays.length;
+                grid.innerHTML += `
+                    <div class="day-card h-12 flex items-center justify-center rounded-xl border-2 font-bold text-sm ${isDone ? 'completed' : 'bg-white border-slate-100 text-slate-400'}">
+                        ${i}
+                    </div>
+                `;
+            }
+        }
+
+        function saveWeight() {
+            const input = document.getElementById('weight-input');
+            if(!input.value) return;
+            state.weightHistory.unshift({
+                date: new Date().toLocaleDateString('pt-BR'),
+                val: input.value
+            });
+            input.value = '';
+            save();
+            renderWeight();
+            alert("Peso salvo!");
+        }
+
+        function renderWeight() {
+            const list = document.getElementById('weight-list');
+            list.innerHTML = state.weightHistory.map(i => `
+                <div class="bg-white p-4 rounded-2xl flex justify-between items-center shadow-sm border border-slate-50">
+                    <span class="text-slate-500 font-medium">${i.date}</span>
+                    <span class="font-black text-slate-800">${i.val} kg</span>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total').innerText = state.totalWorkouts;
+            document.getElementById('stat-current-day').innerText = `${state.completedDays.length}/30`;
+        }
+
+        function save() {
+            localStorage.setItem('app_state', JSON.stringify(state));
+        }
+
+        init();
+    </script>
+</body>
+</html>
